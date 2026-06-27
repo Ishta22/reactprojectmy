@@ -1,0 +1,18 @@
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: pink;
+  }
+  
+  ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  
+  a {
+    text-decoration: none;
+    color: black;
+  }
