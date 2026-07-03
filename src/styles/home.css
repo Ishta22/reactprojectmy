@@ -1,124 +1,262 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 8%;
+  background: linear-gradient(135deg, #fff5f6 0%, #fff0f2 100%);
+  min-height: 70vh;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: #4a1c24;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  color: #666666;
+}
+
+.hero-text button {
+  padding: 16px 36px;
+  border: none;
+  background: linear-gradient(135deg, #ff5c8a, #ff85a2);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 92, 138, 0.3);
+  transition: all 0.3s ease;
+}
+
+.hero-text button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 92, 138, 0.45);
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 480px;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 30px;
+  box-shadow: 0 15px 30px rgba(74, 28, 36, 0.1);
+  border: 8px solid white;
+}
+
+.products {
+  padding: 80px 8%;
+  text-align: center;
+}
+
+.products h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  color: #4a1c24;
+  margin-bottom: 50px;
+  position: relative;
+  display: inline-block;
+}
+
+.products h1::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 3px;
+  background-color: #ff4d88;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.products-grid {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+
+/* Reusable Product Card Styling (Shared by product.css and home.css) */
+.product-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.product-card {
+  width: 280px;
+  background-color: white;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(74, 28, 36, 0.04);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(255, 182, 193, 0.1);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(74, 28, 36, 0.08);
+  border-color: rgba(255, 77, 136, 0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.03);
+}
+
+.product-card h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 18px 15px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card p {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ff4d88;
+  margin-bottom: 18px;
+}
+
+.product-card button {
+  width: calc(100% - 40px);
+  margin: 0 20px 20px;
+  padding: 12px;
+  border: none;
+  background-color: #fff0f5;
+  color: #ff4d88;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover button {
+  background-color: #ff4d88;
+  color: white;
+}
+
+.newsletter {
+  text-align: center;
+  padding: 90px 8%;
+  background: linear-gradient(135deg, #fff5f6 0%, #fff0f2 100%);
+  border-top: 1px solid rgba(255, 182, 193, 0.2);
+}
+
+.newsletter h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: #4a1c24;
+  margin-bottom: 12px;
+}
+
+.newsletter p {
+  color: #666666;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.newsletter input {
+  padding: 14px 20px;
+  width: 320px;
+  border: 1px solid rgba(255, 182, 193, 0.4);
+  border-radius: 30px 0 0 30px;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  background: white;
+  transition: border 0.3s ease;
+}
+
+.newsletter input:focus {
+  border-color: #ff4d88;
+}
+
+.newsletter button {
+  padding: 14px 28px;
+  border: none;
+  background: #ff4d88;
+  color: white;
+  font-weight: 700;
+  border-radius: 0 30px 30px 0;
+  cursor: pointer;
+  font-size: 15px;
+  margin-left: -1px;
+}
+
+.newsletter button:hover {
+  background: #e6005c;
+}
+
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #241416;
+  color: #a08c8d;
+}
+
+.footer h2 {
+  font-family: 'Playfair Display', serif;
+  color: white;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.footer p {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
   .hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 80px;
-    background-color: #fff0f5;
-  }
-  
-  .hero-text {
-    width: 50%;
-  }
-  
-  .hero-text h1 {
-    font-size: 60px;
-    margin-bottom: 20px;
-  }
-  
-  .hero-text p {
-    font-size: 20px;
-    margin-bottom: 20px;
-    color: gray;
-  }
-  
-  .hero-text button {
-    padding: 15px 30px;
-    border: none;
-    background-color: hotpink;
-    color: white;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  
-  .hero-image img {
-    width: 450px;
-    border-radius: 20px;
-  }
-  
-  .products {
-    padding: 50px;
-  }
-  
-  .products h1 {
+    flex-direction: column;
     text-align: center;
-    margin-bottom: 40px;
+    padding: 60px 20px;
+  }
+  .hero-text h1 {
     font-size: 40px;
   }
-  
-  .products-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
+  .hero-image img {
+    height: 380px;
   }
-  
-  .product-card {
-    width: 250px;
-    background-color: white;
-    padding: 20px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
-  }
-  
-  .product-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 15px;
-  }
-  
-  .product-card h3 {
-    margin-top: 15px;
-  }
-  
-  .product-card p {
-    margin: 10px 0;
-  }
-  
-  .product-card button {
-    padding: 10px 20px;
-    border: none;
-    background-color: hotpink;
-    color: white;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  
-  .newsletter {
-    text-align: center;
-    padding: 80px;
-    background-color: #fff0f5;
-  }
-  
-  .newsletter h1 {
-    margin-bottom: 20px;
-  }
-  
   .newsletter input {
-    padding: 12px;
-    width: 300px;
-    margin-top: 20px;
+    width: 70%;
+    border-radius: 30px;
+    margin-bottom: 10px;
   }
-  
   .newsletter button {
-    padding: 12px 20px;
-    border: none;
-    background-color: hotpink;
-    color: white;
-    margin-left: 10px;
-    border-radius: 10px;
+    border-radius: 30px;
+    margin-left: 0;
+    width: 70%;
   }
-  
-  .footer {
-    text-align: center;
-    padding: 30px;
-    background-color: black;
-    color: white;
-  }
+}

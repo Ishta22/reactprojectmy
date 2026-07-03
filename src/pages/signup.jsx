@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_URL from "../api";
 import "../styles/auth.css";
 
 function Signup() {
@@ -8,7 +9,7 @@ function Signup() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (name === "") {
@@ -22,7 +23,30 @@ function Signup() {
     } else if (password !== confirmPassword) {
       alert("Passwords do not match");
     } else {
-      alert("Signup Successful");
+      try {
+        const response = await fetch(`${API_URL}/api/signup`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            password: password,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert("Signup Successful! " + data.message);
+        } else {
+          alert("Signup Failed: " + data.message);
+        }
+      } catch (error) {
+        alert("Server Error: " + error.message);
+      }
     }
   };
 

@@ -1,18 +1,23 @@
+import { Link } from "react-router-dom";
 import "../styles/home.css";
+import ProductCard from "../components/ProductCard";
+import products from "../data/product";
 
-function Home() {
+function Home({ addToCart }) {
+  // Use the first 3 products as featured products
+  const featuredProducts = products.slice(0, 3);
+
   return (
     <div>
-      
       <section className="hero">
         <div className="hero-text">
           <h1>Glow Naturally With Beauty Store</h1>
-
           <p>
             Premium skincare and beauty products for healthy glowing skin.
           </p>
-
-          <button>Shop Now</button>
+          <Link to="/products">
+            <button>Shop Now</button>
+          </Link>
         </div>
 
         <div className="hero-image">
@@ -23,69 +28,28 @@ function Home() {
         </div>
       </section>
 
-      
       <section className="products">
         <h1>Featured Products</h1>
-
         <div className="products-grid">
-
-          <div className="product-card">
-            <img
-              src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be"
-              alt=""
+          {featuredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              addToCart={addToCart}
             />
-
-            <h3>Face Serum</h3>
-
-            <p>Rs.2500</p>
-
-            <button>Add To Cart</button>
-          </div>
-
-          <div className="product-card">
-            <img
-              src="https://images.unsplash.com/photo-1556228578-8c89e6adf883"
-              alt=""
-            />
-
-            <h3>Beauty Cream</h3>
-
-            <p>Rs.2000</p>
-
-            <button>Add To Cart</button>
-          </div>
-
-          <div className="product-card">
-            <img
-              src="https://images.unsplash.com/photo-1526045478516-99145907023c"
-              alt=""
-            />
-
-            <h3>Skin Cleanser</h3>
-
-            <p>Rs3500</p>
-
-            <button>Add To Cart</button>
-          </div>
-
+          ))}
         </div>
       </section>
 
-      
       <section className="newsletter">
         <h1>Subscribe To Newsletter</h1>
-
         <p>Get beauty tips and offers directly in your inbox.</p>
-
         <input type="email" placeholder="Enter your email" />
-
         <button>Subscribe</button>
       </section>
 
-      
       <footer className="footer">
         <h2>Beauty Store</h2>
-
         <p>© 2026 Beauty Store. All rights reserved.</p>
       </footer>
     </div>
