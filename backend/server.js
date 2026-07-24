@@ -7,6 +7,8 @@ require("dotenv").config();
 const User = require("./models/User");
 const Product = require("./models/Product");
 const Order = require("./models/Order");
+const CryptoJS = require("crypto-js");
+const esewaRoutes = require("./routes/esewa");
 
 const app = express();
 
@@ -15,6 +17,8 @@ const app = express();
 // =======================
 app.use(cors());
 app.use(express.json());
+app.use("/api/esewa", esewaRoutes);
+
 
 // =======================
 // MongoDB Connection
@@ -133,6 +137,28 @@ app.post("/api/login", async (req, res) => {
     });
   }
 });
+
+// =========================
+// Get User Profile details
+// =========================
+app.get("/api/users/:id", async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id).select("-password");
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found!"
+      });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    console.error("Error fetching user profile:", error);
+    res.status(500).json({
+      message: "Server error while fetching user profile",
+      error: error.message
+    });
+  }
+});
+
 // =========================
 // Add Product Route
 // =========================
@@ -309,6 +335,8 @@ app.post("/api/orders", async (req, res) => {
       total,
       userId,
       userEmail,
+      transactionId,
+      paymentStatus,
     } = req.body;
 
     // Validate required fields
@@ -318,9 +346,9 @@ app.post("/api/orders", async (req, res) => {
       });
     }
 
-    // Validate customer fields
+    // Validate customer fields (postalCode is now optional)
     if (!customer.name || !customer.email || !customer.phone || 
-        !customer.address || !customer.city || !customer.postalCode) {
+        !customer.address || !customer.city) {
       return res.status(400).json({
         message: "Please provide complete customer information"
       });
@@ -354,7 +382,9 @@ app.post("/api/orders", async (req, res) => {
       subtotal,
       deliveryCharge: deliveryCharge || 50,
       total,
-      userId: resolvedUserId
+      userId: resolvedUserId,
+      transactionId,
+      paymentStatus: paymentStatus || 'Pending'
     });
 
     const savedOrder = await newOrder.save();

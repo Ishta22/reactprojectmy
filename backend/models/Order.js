@@ -30,7 +30,6 @@ const orderSchema = new mongoose.Schema({
     },
     postalCode: {
       type: String,
-      required: [true, 'Please provide postal code'],
       trim: true
     }
   },
@@ -84,6 +83,14 @@ const orderSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
     required: true
+  },
+  transactionId: {
+    type: String
+  },
+  paymentStatus: {
+    type: String,
+    enum: ['Pending', 'Paid', 'Failed'],
+    default: 'Pending'
   },
   orderDate: {
     type: Date,

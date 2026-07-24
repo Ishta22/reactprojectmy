@@ -14,8 +14,8 @@ const Checkout = ({ cart = [], clearCart }) => {
     phone: "",
     address: "",
     city: "",
-    postalCode: "",
-    paymentMethod: "Cash on Delivery",
+    postalCode: "N/A",
+    paymentMethod: "Esewa",
   });
 
   const subtotal = cart.reduce(
@@ -39,7 +39,7 @@ const Checkout = ({ cart = [], clearCart }) => {
   };
 
   const validateForm = () => {
-    const { name, email, phone, address, city, postalCode, paymentMethod } = formData;
+    const { name, email, phone, address, city, paymentMethod } = formData;
 
     if (!name.trim()) {
       setError("Please enter your full name");
@@ -63,10 +63,6 @@ const Checkout = ({ cart = [], clearCart }) => {
     }
     if (!city.trim()) {
       setError("Please enter your city");
-      return false;
-    }
-    if (!postalCode.trim()) {
-      setError("Please enter your postal code");
       return false;
     }
     if (!paymentMethod) {
@@ -94,6 +90,84 @@ const Checkout = ({ cart = [], clearCart }) => {
     }
 
     try {
+      
+
+      // If user selected eSewa
+// =======================
+// Official eSewa Sandbox
+// =======================
+if (formData.paymentMethod === "Esewa") {
+
+  const orderData = {
+    customer: {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      address: formData.address,
+      city: formData.city,
+      postalCode: formData.postalCode,
+    },
+    products: cart.map((item) => ({
+      productId: item.product._id || item.product.id,
+      name: item.product.name,
+      price: Number(item.product.price),
+      quantity: item.quantity,
+      image: item.product.image,
+    })),
+    paymentMethod: "",
+    subtotal,
+    deliveryCharge,
+    total: grandTotal,
+    userId: localStorage.getItem("userId"),
+    userEmail: localStorage.getItem("userEmail"),
+  };
+
+  // Save temporarily
+  localStorage.setItem(
+    "pendingOrder",
+    JSON.stringify(orderData)
+  );
+
+  // Get signature from backend
+  const response = await fetch(`${API_URL}/api/esewa/signature`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      total_amount: grandTotal,
+    }),
+  });
+
+  const esewa = await response.json();
+
+  // Create official eSewa form
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action =
+    "https://rc-epay.esewa.com.np/api/epay/main/v2/form";
+
+  Object.keys(esewa).forEach((key) => {
+    if (key === "success") return;
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = key;
+    input.value = esewa[key];
+    form.appendChild(input);
+  });
+
+  document.body.appendChild(form);
+
+  form.submit();
+
+  return;
+}
+if (formData.paymentMethod === "Cash on Delivery") {
+  alert(
+    "Your order has been placed successfully. Payment will be collected on delivery."
+  );
+}
+
       const orderData = {
         customer: {
           name: formData.name,
@@ -213,7 +287,7 @@ const Checkout = ({ cart = [], clearCart }) => {
             </div>
 
             <div className="form-group-row">
-              <div>
+              <div style={{ width: "100%" }}>
                 <label htmlFor="city">City *</label>
                 <input
                   type="text"
@@ -225,34 +299,66 @@ const Checkout = ({ cart = [], clearCart }) => {
                   required
                 />
               </div>
-              <div>
-                <label htmlFor="postalCode">Postal Code *</label>
-                <input
-                  type="text"
-                  id="postalCode"
-                  name="postalCode"
-                  value={formData.postalCode}
-                  onChange={handleChange}
-                  placeholder="Enter postal code"
-                  required
-                />
-              </div>
             </div>
 
             <h2>Payment</h2>
-            <label htmlFor="paymentMethod">Payment Method *</label>
-            <select
-              id="paymentMethod"
-              name="paymentMethod"
-              className="payment-method-select"
-              value={formData.paymentMethod}
-              onChange={handleChange}
-            >
-              <option value="Cash on Delivery">Cash on Delivery</option>
-              <option value="Esewa">Esewa</option>
-              <option value="Khalti">Khalti</option>
-              <option value="Credit Card">Credit Card</option>
-            </select>
+
+<div className="payment-method-container" style={{ margin: "15px 0" }}>
+
+<label 
+style={{ 
+display: "block",
+marginBottom: "8px",
+fontWeight: "bold",
+color: "#4a1c24"
+}}>
+Payment Method
+</label>
+
+
+<div style={{
+display:"flex",
+flexDirection:"column",
+gap:"12px"
+}}>
+
+<label>
+
+<input
+type="radio"
+name="paymentMethod"
+value="Esewa"
+checked={formData.paymentMethod === "Esewa"}
+onChange={handleChange}
+/>
+
+<span style={{marginLeft:"8px"}}>
+eSewa Mobile Wallet
+</span>
+
+</label>
+
+
+<label>
+
+<input
+type="radio"
+name="paymentMethod"
+value="Cash on Delivery"
+checked={formData.paymentMethod === "Cash on Delivery"}
+onChange={handleChange}
+/>
+
+<span style={{marginLeft:"8px"}}>
+Cash on Delivery
+</span>
+
+</label>
+
+
+</div>
+
+</div>
 
             {error && <div className="error-message">{error}</div>}
 

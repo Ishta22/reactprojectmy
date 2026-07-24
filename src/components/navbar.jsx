@@ -3,16 +3,20 @@ import "../styles/navbar.css";
 
 function Navbar({ cartCount }) {
   const navigate = useNavigate();
+  const userRole = localStorage.getItem("userRole");
 
   const isLoggedIn = localStorage.getItem("isLoggedIn");
 
   const handleLogout = () => {
+    
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("userEmail");
     localStorage.removeItem("userId");
     localStorage.removeItem("userName");
+    
+    
 
-    alert("Logged out successfully!");
+    
 
     navigate("/login");
 
@@ -38,22 +42,29 @@ function Navbar({ cartCount }) {
           </Link>
         </li>
 
-        <li>
-          <Link to="/admin">Admin Panel</Link>
-        </li>
+        {userRole === "admin" && (
+  <li>
+    <Link to="/admin">Admin Panel</Link>
+  </li>
+)}
 
         {isLoggedIn ? (
-          <li>
-            <Link
-              to="/login"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLogout();
-              }}
-            >
-              Logout
-            </Link>
-          </li>
+          <>
+            <li>
+              <Link to="/profile">Profile</Link>
+            </li>
+            <li>
+              <Link
+                to="/login"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLogout();
+                }}
+              >
+                Logout
+              </Link>
+            </li>
+          </>
         ) : (
           <>
             <li>

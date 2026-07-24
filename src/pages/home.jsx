@@ -41,12 +41,7 @@ function Home({ addToCart }) {
         </div>
       </section>
 
-      <section className="newsletter">
-        <h1>Subscribe To Newsletter</h1>
-        <p>Get beauty tips and offers directly in your inbox.</p>
-        <input type="email" placeholder="Enter your email" />
-        <button>Subscribe</button>
-      </section>
+      
 
       <footer className="footer">
         <h2>Beauty Store</h2>
